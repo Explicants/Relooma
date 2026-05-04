@@ -1,0 +1,25 @@
+{
+  "name": "relooma",
+  "version": "0.2.0",
+  "description": "Multi-tenant internal resale platform for things companies already own — phones, laptops, monitors, chairs, desks, servers, anything no longer needed.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "init-db": "node src/init-db.js",
+    "import:visma": "node src/importers/importVisma.js",
+    "build:css": "tailwindcss -i src/styles/app.css -o public/style.css --minify",
+    "watch:css": "tailwindcss -i src/styles/app.css -o public/style.css --watch",
+    "prestart": "npm run build:css"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "cookie-parser": "^1.4.7",
+    "csv-parse": "^5.5.6",
+    "ejs": "^3.1.10",
+    "express": "^4.21.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}

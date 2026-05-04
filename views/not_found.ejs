@@ -1,0 +1,9 @@
+<%- include('partials/header') %>
+
+<section class="text-center py-16 px-6 text-stone-500">
+  <h1 class="text-3xl text-stone-900 mb-3">Not found</h1>
+  <p class="mb-4"><%= typeof message !== 'undefined' ? message : 'Page not found.' %></p>
+  <a class="text-brand-500 hover:text-brand-700" href="/">Back to home</a>
+</section>
+
+<%- include('partials/footer') %>

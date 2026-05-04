@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title><%= typeof title !== 'undefined' ? title : 'Relooma' %></title>
+  <link rel="stylesheet" href="/style.css">
+  <% if (typeof themeCss !== 'undefined' && themeCss) { %><style><%- themeCss %></style><% } %>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="bg-white border-b border-stone-200">
+    <div class="wrap flex items-center justify-between py-4">
+      <% if (typeof tenant !== 'undefined' && tenant) { %>
+        <a class="text-brand-500 font-bold text-xl tracking-tight" href="<%= tenantBase %>/">
+          <%= tenant.name %>
+          <span class="ml-1 text-sm font-normal text-stone-500">on Relooma</span>
+        </a>
+        <nav class="flex items-center gap-4 text-sm">
+          <a class="text-stone-700 hover:text-brand-500" href="<%= tenantBase %>/">Shop</a>
+          <% if (typeof admin !== 'undefined' && admin) { %>
+            <a class="text-stone-700 hover:text-brand-500" href="<%= tenantBase %>/admin">Admin</a>
+            <a class="text-stone-500 hover:text-brand-500" href="<%= tenantBase %>/admin/logout">Sign out (<%= admin.email %>)</a>
+          <% } else { %>
+            <a class="text-stone-700 hover:text-brand-500" href="<%= tenantBase %>/admin/login">Admin</a>
+          <% } %>
+        </nav>
+      <% } else { %>
+        <a class="text-brand-500 font-bold text-xl tracking-tight" href="/">Relooma</a>
+      <% } %>
+    </div>
+    <% if (typeof tenant !== 'undefined' && tenant && typeof categories !== 'undefined' && Array.isArray(categories) && categories.length) { %>
+      <div class="border-t border-stone-100">
+        <div class="wrap flex flex-wrap gap-1 py-2 text-sm">
+          <a class="px-3 py-1 rounded-md transition <%= !activeCategorySlug ? 'bg-brand-500 text-white' : 'text-stone-700 hover:bg-stone-100' %>"
+             href="<%= tenantBase %>/">All</a>
+          <% categories.forEach(function(c){ %>
+            <a class="px-3 py-1 rounded-md transition <%= activeCategorySlug === c.slug ? 'bg-brand-500 text-white' : 'text-stone-700 hover:bg-stone-100' %>"
+               href="<%= tenantBase %>/?category=<%= c.slug %>"><%= c.name %></a>
+          <% }) %>
+        </div>
+      </div>
+    <% } %>
+  </header>
+  <main class="wrap flex-1 py-8">

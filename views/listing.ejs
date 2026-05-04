@@ -1,0 +1,63 @@
+<%- include('partials/header') %>
+<%- include('partials/breadcrumb') %>
+
+<article class="card p-8 <%= listing.status === 'sold' ? 'opacity-60' : '' %>">
+  <header class="grid gap-2 mb-6">
+    <% if (listing.category_name) { %>
+      <p class="text-xs uppercase tracking-wider text-stone-500"><%= listing.category_name %></p>
+    <% } %>
+    <h1 class="text-3xl"><%= listing.brand %> <%= listing.model %></h1>
+    <p class="text-3xl font-bold"><%= formatPrice(listing.price_minor, tenant.currency) %></p>
+    <span class="pill pill-<%= listing.status %> w-fit"><%= listing.status.replace('_', ' ') %></span>
+  </header>
+
+  <dl class="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 mb-4">
+    <% if (listing.variant) { %><dt class="text-sm text-stone-500">Variant</dt><dd class="font-medium"><%= listing.variant %></dd><% } %>
+    <% if (listing.storage) { %><dt class="text-sm text-stone-500">Storage</dt><dd class="font-medium"><%= listing.storage %></dd><% } %>
+    <% if (listing.battery_health) { %><dt class="text-sm text-stone-500">Battery health</dt><dd class="font-medium"><%= listing.battery_health %></dd><% } %>
+    <% if (listing.serial_number) { %><dt class="text-sm text-stone-500">Serial</dt><dd class="font-medium"><%= listing.serial_number %></dd><% } %>
+    <% if (listing.imei) { %><dt class="text-sm text-stone-500">IMEI</dt><dd class="font-medium"><%= listing.imei %></dd><% } %>
+    <dt class="text-sm text-stone-500">Charger included</dt><dd class="font-medium"><%= listing.includes_charger ? 'Yes' : 'No' %></dd>
+  </dl>
+
+  <% if (listing.condition_notes) { %>
+    <section class="mt-6">
+      <h2 class="text-xl mb-2">Condition</h2>
+      <p class="text-stone-700"><%= listing.condition_notes %></p>
+    </section>
+  <% } %>
+
+  <% if (listing.status === 'available') { %>
+    <section class="mt-8 pt-8 border-t border-stone-200">
+      <h2 class="text-xl mb-4">Reserve this item</h2>
+      <% if (typeof error !== 'undefined' && error) { %>
+        <p class="rounded-md bg-rose-50 text-rose-700 p-3 mb-4 text-sm"><%= error %></p>
+      <% } %>
+      <form method="post" action="<%= tenantBase %>/listings/<%= listing.id %>/reserve" class="grid gap-3 max-w-md">
+        <label class="grid gap-1 label">
+          Your name
+          <input class="input" type="text" name="name" required value="<%= typeof formValues !== 'undefined' && formValues ? formValues.name || '' : '' %>">
+        </label>
+        <label class="grid gap-1 label">
+          Work email
+          <input class="input" type="email" name="email" required value="<%= typeof formValues !== 'undefined' && formValues ? formValues.email || '' : '' %>">
+          <small class="text-xs text-stone-500">Must be a <%= tenant.name %> address. Buying for a family member is fine — the email is just to verify you're an employee.</small>
+        </label>
+        <label class="grid gap-1 label">
+          Note (optional)
+          <textarea class="input" name="message" rows="3"><%= typeof formValues !== 'undefined' && formValues ? formValues.message || '' : '' %></textarea>
+        </label>
+        <button class="btn btn-primary justify-self-start" type="submit">Reserve</button>
+      </form>
+      <p class="mt-2 text-xs text-stone-500">Reservations hold for 7 days. Pay in cash or by payroll deduction at pickup.</p>
+    </section>
+  <% } else if (listing.status === 'reserved') { %>
+    <p class="mt-6 rounded-md bg-stone-100 p-4 text-stone-600">Already reserved. Check back if it becomes available again.</p>
+  <% } else if (listing.status === 'sold') { %>
+    <p class="mt-6 rounded-md bg-stone-100 p-4 text-stone-600">Sold. Hopefully it found a happy new desk.</p>
+  <% } else if (listing.status === 'inspection_needed') { %>
+    <p class="mt-6 rounded-md bg-stone-100 p-4 text-stone-600">Inspection in progress. This item will be listed once checked.</p>
+  <% } %>
+</article>
+
+<%- include('partials/footer') %>

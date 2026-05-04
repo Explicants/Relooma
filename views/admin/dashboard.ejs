@@ -1,0 +1,61 @@
+<%- include('../partials/header') %>
+<%- include('../partials/breadcrumb') %>
+
+<section class="mb-6">
+  <h1 class="text-3xl mb-1"><%= tenant.name %> — admin</h1>
+  <p class="text-sm text-stone-500 mb-4">Signed in as <strong><%= admin.email %></strong></p>
+  <ul class="flex flex-wrap gap-3">
+    <% statuses.forEach(function(s){ %>
+      <li class="card px-4 py-2 text-sm text-stone-500">
+        <strong class="text-stone-900 text-lg mr-1"><%= byStatus[s] || 0 %></strong><%= s.replace('_', ' ') %>
+      </li>
+    <% }) %>
+  </ul>
+</section>
+
+<div class="card overflow-hidden">
+  <table class="w-full text-sm">
+    <thead class="bg-stone-50 text-xs uppercase tracking-wider text-stone-500">
+      <tr>
+        <th class="text-left px-3 py-3">Item</th>
+        <th class="text-left px-3 py-3">Category</th>
+        <th class="text-left px-3 py-3">Specs</th>
+        <th class="text-left px-3 py-3">Price</th>
+        <th class="text-left px-3 py-3">Status</th>
+        <th class="text-left px-3 py-3">Reservations</th>
+        <th class="px-3 py-3"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% listings.forEach(function(l){ %>
+        <tr class="border-t border-stone-200 align-top <%= l.status === 'sold' ? 'opacity-60' : '' %>">
+          <td class="px-3 py-3">
+            <a class="text-brand-500 hover:text-brand-700" href="<%= tenantBase %>/listings/<%= l.id %>"><%= l.brand %> <%= l.model %></a>
+            <% if (l.serial_number) { %><div class="text-xs text-stone-500">SN: <%= l.serial_number %></div><% } %>
+            <% if (l.imei) { %><div class="text-xs text-stone-500">IMEI: <%= l.imei %></div><% } %>
+          </td>
+          <td class="px-3 py-3 text-stone-700"><%= l.category_name || '—' %></td>
+          <td class="px-3 py-3 text-stone-700">
+            <% if (l.variant) { %><div><%= l.variant %></div><% } %>
+            <% if (l.storage) { %><div><%= l.storage %></div><% } %>
+            <% if (l.battery_health) { %><div>Battery <%= l.battery_health %></div><% } %>
+          </td>
+          <td class="px-3 py-3 font-medium"><%= formatPrice(l.price_minor, tenant.currency) %></td>
+          <td class="px-3 py-3">
+            <form method="post" action="<%= tenantBase %>/admin/listings/<%= l.id %>/status">
+              <select class="input text-sm py-1" name="status" onchange="this.form.submit()">
+                <% statuses.forEach(function(s){ %>
+                  <option value="<%= s %>" <%= l.status === s ? 'selected' : '' %>><%= s.replace('_', ' ') %></option>
+                <% }) %>
+              </select>
+            </form>
+          </td>
+          <td class="px-3 py-3"><%= l.active_reservations %></td>
+          <td class="px-3 py-3"><a class="text-brand-500 hover:text-brand-700" href="<%= tenantBase %>/listings/<%= l.id %>">View</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>

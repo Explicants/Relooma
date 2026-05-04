@@ -1,0 +1,12 @@
+node_modules/
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+data/magic-links.log
+.env
+.DS_Store
+
+# Seed CSVs contain real customer data (IMEIs, employee names). Keep local only.
+seeds/*.csv
+

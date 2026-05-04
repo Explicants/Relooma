@@ -1,0 +1,76 @@
+{
+  "tenants": [
+    {
+      "slug": "visma",
+      "name": "Visma",
+      "currency": "DKK",
+      "hosts": ["visma.lvh.me", "visma.relooma.local", "visma.relooma.app"],
+      "emailDomains": ["visma.com", "visma.dk", "visma.no", "visma.se", "visma.fi"],
+      "admins": ["claude-dp@prominic.net"],
+      "theme": {
+        "brand-50":  "230 242 236",
+        "brand-100": "207 232 219",
+        "brand-200": "167 211 187",
+        "brand-500":  "31 122  77",
+        "brand-600":  "23  96  56",
+        "brand-700":  "16  70  41"
+      },
+      "categories": [
+        { "slug": "phones",      "name": "Phones",       "sort_order": 10 },
+        { "slug": "laptops",     "name": "Laptops",      "sort_order": 20 },
+        { "slug": "monitors",    "name": "Monitors",     "sort_order": 30 },
+        { "slug": "furniture",   "name": "Furniture",    "sort_order": 40 },
+        { "slug": "accessories", "name": "Accessories",  "sort_order": 50 },
+        { "slug": "other",       "name": "Other",        "sort_order": 99 }
+      ]
+    },
+    {
+      "slug": "novo",
+      "name": "Novo Nordisk",
+      "currency": "DKK",
+      "hosts": ["novo.lvh.me", "novo.relooma.local", "novo.relooma.app"],
+      "emailDomains": ["novonordisk.com"],
+      "admins": ["claude-dp@prominic.net"],
+      "theme": {
+        "brand-50":  "230 240 250",
+        "brand-100": "199 220 245",
+        "brand-200": "143 188 235",
+        "brand-500":  "0  71 160",
+        "brand-600":  "0  53 122",
+        "brand-700":  "0  36  84"
+      },
+      "categories": [
+        { "slug": "phones",      "name": "Phones",       "sort_order": 10 },
+        { "slug": "laptops",     "name": "Laptops",      "sort_order": 20 },
+        { "slug": "monitors",    "name": "Monitors",     "sort_order": 30 },
+        { "slug": "furniture",   "name": "Furniture",    "sort_order": 40 },
+        { "slug": "lab-equipment", "name": "Lab equipment", "sort_order": 50 },
+        { "slug": "other",       "name": "Other",        "sort_order": 99 }
+      ]
+    },
+    {
+      "slug": "dsv",
+      "name": "DSV",
+      "currency": "DKK",
+      "hosts": ["dsv.lvh.me", "dsv.relooma.local", "dsv.relooma.app"],
+      "emailDomains": ["dsv.com"],
+      "admins": ["claude-dp@prominic.net"],
+      "theme": {
+        "brand-50":  "252 230 233",
+        "brand-100": "248 199 207",
+        "brand-200": "237 144 158",
+        "brand-500": "217  27  50",
+        "brand-600": "166  19  38",
+        "brand-700": "115  13  27"
+      },
+      "categories": [
+        { "slug": "phones",       "name": "Phones",       "sort_order": 10 },
+        { "slug": "laptops",      "name": "Laptops",      "sort_order": 20 },
+        { "slug": "monitors",     "name": "Monitors",     "sort_order": 30 },
+        { "slug": "furniture",    "name": "Furniture",    "sort_order": 40 },
+        { "slug": "warehouse-equipment", "name": "Warehouse equipment", "sort_order": 50 },
+        { "slug": "other",        "name": "Other",        "sort_order": 99 }
+      ]
+    }
+  ]
+}
